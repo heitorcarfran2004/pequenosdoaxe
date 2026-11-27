@@ -13,7 +13,7 @@
 
 <!-- ============================================================
      O QUE TROCAR ANTES DE SUBIR (tudo aqui em cima)
-       1. PRECO      -> window.PRECO / PRECO_DE (PROVISÓRIO: R$ 19,90, de R$ 67. CONFIRMAR COM O HEITOR).
+       1. PRECO      -> window.PRECO / PRECO_DE (Básico R$ 17,90 (de 47), Completo R$ 27,90 (de 67), confirmado 27/11).
        2. CHECKOUT   -> window.CHECKOUT (produto ainda não cadastrado na Wiapy).
        3. PIXEL META -> window.PIXEL_META_ID (enquanto tiver TROCAR, o pixel não carrega).
        4. UTMIFY     -> window.UTMIFY_ID     (enquanto tiver TROCAR, a UTMify não carrega).
@@ -22,11 +22,11 @@
      ============================================================ -->
 <script>
   // 2 planos (27/11/2026): Básico = 12 gibis; Completo = 12 gibis + 3 bônus (Erês, Caderno de Atividades, Certificado)
-  window.PRECO = '19,90';                          // Plano Básico
+  window.PRECO = '17,90';                          // Plano Básico
   window.PRECO_COMPLETO = '27,90';                 // Plano Completo
   window.PRECO_DE = '67';                          // âncora (preço "de") do Completo
   window.PRECO_DE_BASICO = '47';                   // âncora do Básico
-  window.CHECKOUT = 'https://pay.wiapy.com/BIxyvyKnIVyh';            // Plano Básico R$ 19,90 (Wiapy 6b09f5563abee4176bddf1f4)
+  window.CHECKOUT = 'https://pay.wiapy.com/BIxyvyKnIVyh';            // Plano Básico R$ 17,90 (Wiapy 6b09f5563abee4176bddf1f4)
   window.CHECKOUT_COMPLETO = 'https://pay.wiapy.com/-frAFf_42UwU';  // Plano Completo R$ 27,90 (Wiapy 6b09f55e1def0eef30566acc)
   window.PIXEL_META_ID = 'TROCAR-PIXEL-META';
   window.UTMIFY_ID = 'TROCAR-UTMIFY-ID';
@@ -679,7 +679,7 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
         </ul>
         <div class="preco-box">
           <p class="de">de <s>R$ <span data-preco-de-basico>47</span></s> por</p>
-          <div class="preco menor"><small>R$</small><span data-preco>19,90</span></div>
+          <div class="preco menor"><small>R$</small><span data-preco>17,90</span></div>
           <a href="#checkout" class="btn full sec ir-checkout" data-plano="basico">Quero o Básico</a>
         </div>
       </div>
@@ -796,7 +796,7 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
   <div class="wrap estreito">
     <span class="rotulo">Axé pra quem é de axé</span>
     <h2>Na próxima gira, ele chega sabendo <em>a história do orixá dele</em></h2>
-    <p class="sub" style="margin-left:auto;margin-right:auto">12 gibis dos orixás com páginas para colorir, a partir de R$ <span data-preco>19,90</span>. Imprime hoje e lê junto antes de dormir.</p>
+    <p class="sub" style="margin-left:auto;margin-right:auto">12 gibis dos orixás com páginas para colorir, a partir de R$ <span data-preco>17,90</span>. Imprime hoje e lê junto antes de dormir.</p>
     <a href="#oferta" class="btn ir-oferta">Quero os 12 gibis <svg class="ico"><use href="#i-seta"/></svg></a>
     <div class="selos">
       <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
