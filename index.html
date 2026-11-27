@@ -21,9 +21,13 @@
        6. IMAGENS    -> todo data-trocar="TROCAR-IMG-..." (lista no README.md).
      ============================================================ -->
 <script>
-  window.PRECO = '19,90';                          // PROVISÓRIO: confirmar com o Heitor
-  window.PRECO_DE = '67';                          // âncora (preço "de"), PROVISÓRIO
-  window.CHECKOUT = 'TROCAR-CHECKOUT-PRINCIPAL';   // link do checkout Wiapy (https://pay.wiapy.com/...)
+  // 2 planos (27/11/2026): Básico = 12 gibis; Completo = 12 gibis + 3 bônus (Erês, Caderno de Atividades, Certificado)
+  window.PRECO = '19,90';                          // Plano Básico
+  window.PRECO_COMPLETO = '27,90';                 // Plano Completo
+  window.PRECO_DE = '67';                          // âncora (preço "de") do Completo
+  window.PRECO_DE_BASICO = '47';                   // âncora do Básico
+  window.CHECKOUT = 'TROCAR-CHECKOUT-BASICO';      // checkout Wiapy do Básico (https://pay.wiapy.com/...)
+  window.CHECKOUT_COMPLETO = 'TROCAR-CHECKOUT-COMPLETO';
   window.PIXEL_META_ID = 'TROCAR-PIXEL-META';
   window.UTMIFY_ID = 'TROCAR-UTMIFY-ID';
   window.LINK_SAIDA = 'promo.html';                // back redirect. Vazio = desligado.
@@ -54,8 +58,8 @@
   }
 </script>
 
-<title>Pequenos do Axé · 13 gibis dos orixás para ler e colorir</title>
-<meta name="description" content="13 gibis, um para cada orixá e o dos Erês, com a história em linguagem de criança e páginas para colorir no fim de cada um. PDF para imprimir quantas vezes quiser. De 3 a 10 anos.">
+<title>Pequenos do Axé · 12 gibis dos orixás para ler e colorir</title>
+<meta name="description" content="12 gibis, um para cada orixá, com a história em linguagem de criança e páginas para colorir no fim de cada um. PDF para imprimir quantas vezes quiser. De 3 a 10 anos.">
 <meta name="theme-color" content="#141B3A">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -91,16 +95,19 @@
     // preço: um lugar só (window.PRECO / PRECO_DE)
     document.querySelectorAll('[data-preco]').forEach(function (el) { el.textContent = window.PRECO; });
     document.querySelectorAll('[data-preco-de]').forEach(function (el) { el.textContent = window.PRECO_DE; });
+    document.querySelectorAll('[data-preco-completo]').forEach(function (el) { el.textContent = window.PRECO_COMPLETO; });
+    document.querySelectorAll('[data-preco-de-basico]').forEach(function (el) { el.textContent = window.PRECO_DE_BASICO; });
 
     // botões de compra: link do CHECKOUT + UTMs da URL. Enquanto for TROCAR, avisam.
     var q = new URLSearchParams(location.search);
     var comUtm = function (link) { if (/^https?:/.test(link)) { var u = new URL(link); q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); }); link = u.toString(); } return link; };
     document.querySelectorAll('.ir-checkout').forEach(function (a) {
-      a.setAttribute('href', comUtm(window.CHECKOUT));
+      var link = a.getAttribute('data-plano') === 'completo' ? window.CHECKOUT_COMPLETO : window.CHECKOUT;
+      a.setAttribute('href', comUtm(link));
       a.addEventListener('click', function (e) {
-        if (window.CHECKOUT.indexOf('TROCAR') !== -1) {
+        if (link.indexOf('TROCAR') !== -1) {
           e.preventDefault();
-          alert('Link de checkout ainda não configurado (window.CHECKOUT no topo do index.html).');
+          alert('Link de checkout ainda não configurado (topo do index.html).');
           return;
         }
         window.__indoParaCheckout = true;
@@ -341,6 +348,32 @@ h2+.sub{margin-top:16px}
 .selos span{display:inline-flex;align-items:center;gap:6px}
 .selos .ico{width:17px;height:17px;color:var(--verde)}
 
+/* ===== bônus + 2 planos (27/11/2026) ===== */
+.bonus-sec{background:var(--areia)}
+.bonus-lista{display:grid;gap:16px;max-width:760px;margin:36px auto 0;text-align:left}
+.bonus-card{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;background:#fff;border-radius:var(--raio);padding:14px;box-shadow:var(--sombra);border:2px solid var(--ouro-claro)}
+.bonus-card img{width:118px;aspect-ratio:3/4;object-fit:cover;border-radius:6px 10px 10px 6px;box-shadow:0 10px 20px -10px rgba(20,27,58,.55)}
+.bonus-n{display:inline-block;background:var(--vermelho);color:#fff;border-radius:99px;font:900 11px/1 var(--txt);letter-spacing:1.6px;text-transform:uppercase;padding:6px 10px}
+.bonus-card h3{font-size:clamp(20px,4.6vw,24px);margin-top:8px}
+.bonus-card p{font-size:15px;line-height:1.5;color:var(--suave);margin-top:6px}
+.bonus-val{margin-top:8px;font-weight:800;font-size:14.5px}
+.bonus-val s,.bonus-total s{color:var(--suave);text-decoration-color:var(--vermelho);text-decoration-thickness:2px}
+.bonus-val b,.bonus-total b{color:var(--verde)}
+.bonus-total{margin:22px auto;max-width:760px;background:#fff;border:2px dashed var(--verde);border-radius:18px;padding:14px;font-weight:800;font-size:16px}
+@media(min-width:640px){.bonus-card{grid-template-columns:150px 1fr;padding:16px 20px}.bonus-card img{width:150px}}
+.planos{display:grid;gap:30px;align-items:start;max-width:600px;margin:38px auto 0}
+@media(min-width:900px){.planos{max-width:1000px;grid-template-columns:1fr 1.3fr}}
+.planos .caixa{margin:0;max-width:none}
+.plano-basico{padding-top:28px}
+.plano-basico h3{font-size:clamp(24px,5vw,28px)}
+.plano-completo{border:4px solid var(--ouro);box-shadow:0 0 0 6px rgba(247,183,49,.25),0 30px 70px -20px rgba(0,0,0,.6)}
+.checks li.nao{color:var(--suave)}
+.checks li.nao .ck{background:#F3E1DD;color:var(--vermelho)}
+.checks li.bon .ck{background:none;font-size:18px}
+.preco.menor{font-size:clamp(48px,12vw,60px)}
+.btn.sec{background:#fff;border:2.5px solid var(--tinta);box-shadow:none;animation:none}
+.kit img[src*="bonus/atividades"]{aspect-ratio:440/622;object-fit:cover}
+
 /* ===== garantia ===== */
 .garantia{padding:60px 0}
 .g-box{display:grid;gap:18px;align-items:center;background:#fff;border-radius:var(--raio);padding:26px 22px;text-align:left;box-shadow:var(--sombra)}
@@ -413,11 +446,11 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
 <section class="hero noite">
   <div class="wrap hero-grid">
     <div>
-      <span class="pilula">✦ Coleção infantil · 13 gibis</span>
+      <span class="pilula">✦ Coleção infantil · 12 gibis + bônus</span>
       <h1>Os orixás contados do jeito que o seu pequeno <span class="risco">entende</span></h1>
-      <p class="sub">13 gibis, um para cada orixá e o dos Erês, com a história em quadrinhos e páginas para colorir no fim de cada um. Você imprime em casa, lê junto na hora de dormir e ele pinta o próprio orixá.</p>
+      <p class="sub">12 gibis, um para cada orixá, com a história em quadrinhos e páginas para colorir no fim de cada um. Você imprime em casa, lê junto na hora de dormir e ele pinta o próprio orixá.</p>
       <div class="hero-btns">
-        <a href="#oferta" class="btn ir-oferta">Quero os 13 gibis <svg class="ico"><use href="#i-seta"/></svg></a>
+        <a href="#oferta" class="btn ir-oferta">Quero os 12 gibis <svg class="ico"><use href="#i-seta"/></svg></a>
       </div>
     </div>
     <div class="lado-hero">
@@ -425,9 +458,9 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
         <img class="tras1" src="img/capas/oxum.webp" width="440" height="622" alt="Capa do gibi de Oxum">
         <img class="tras2" src="img/capas/iemanja.webp" width="440" height="622" alt="Capa do gibi de Iemanjá">
         <img class="frente" src="img/capas/geral-g.webp" width="900" height="1272" alt="Capa do kit Pequenos do Axé: Akin e Dandara com os orixás" fetchpriority="high">
-        <span class="selo13"><b>13</b>gibis</span>
+        <span class="selo13"><b>12</b>gibis</span>
       </div>
-      <div class="numeros"><span><b>13</b>gibis</span><span><b>3</b>páginas de colorir em cada</span><span><b>∞</b>imprime quantas vezes quiser</span></div>
+      <div class="numeros"><span><b>12</b>gibis</span><span><b>3</b>páginas de colorir em cada</span><span><b>∞</b>imprime quantas vezes quiser</span></div>
     </div>
   </div>
 </section>
@@ -479,7 +512,7 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
 <section class="colecao noite" id="colecao">
   <div class="wrap centro">
     <span class="rotulo">A coleção</span>
-    <h2>Treze gibis. <em>Um orixá em cada.</em></h2>
+    <h2>Doze gibis. <em>Um orixá em cada.</em></h2>
     <p class="sub">Qual é o orixá do seu pequeno? Começa pelo gibi dele.</p>
     <div class="grade">
       <article class="gibi"><img src="img/capas/exu.webp" width="440" height="622" loading="lazy" alt="Capa do gibi de Exu"><b>Exu</b><i>Èṣù</i></article>
@@ -494,7 +527,6 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
       <article class="gibi"><img src="img/capas/oxum.webp" width="440" height="622" loading="lazy" alt="Capa do gibi de Oxum"><b>Oxum</b><i>Ọ̀ṣun</i></article>
       <article class="gibi"><img src="img/capas/iemanja.webp" width="440" height="622" loading="lazy" alt="Capa do gibi de Iemanjá"><b>Iemanjá</b><i>Yemọja</i></article>
       <article class="gibi"><img src="img/capas/oxala.webp" width="440" height="622" loading="lazy" alt="Capa do gibi de Oxalá"><b>Oxalá</b><i>Ọbàtálá</i></article>
-      <article class="gibi"><img src="img/capas/eres.webp" width="440" height="622" loading="lazy" alt="Capa do gibi dos Erês"><b>Erês</b><i>Ìbejì</i></article>
       <article class="gibi mais"><div class="capa-mais"><span>+</span><em>E muito mais…</em></div></article>
     </div>
   </div>
@@ -589,42 +621,103 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
   <div class="dep-dots" id="deps-dots"></div>
 </section>
 
-<!-- ============ OFERTA (noite + cartão claro; a lista tem o conteúdo da antiga "O que é"; Erês é gibi normal) ============ -->
+<!-- ============ BÔNUS (27/11/2026): só no Plano Completo ============ -->
+<section class="bonus-sec" id="bonus">
+  <div class="wrap centro">
+    <span class="rotulo">Só no Plano Completo</span>
+    <h2>E ainda leva <em>3 bônus de presente</em></h2>
+    <p class="sub">Pra criança continuar no axé depois do último gibi: mais uma história, atividades pra fazer junto e um certificado pra comemorar.</p>
+    <div class="bonus-lista">
+      <article class="bonus-card">
+        <img src="img/bonus/eres.webp" width="440" height="622" loading="lazy" alt="Capa do bônus: gibi dos Erês, Os gêmeos da alegria">
+        <div>
+          <span class="bonus-n">Bônus 1</span>
+          <h3>Gibi dos Erês</h3>
+          <p>Cosme e Damião, os gêmeos da alegria, numa história em quadrinhos igual à dos outros gibis, com páginas para colorir no fim.</p>
+          <div class="bonus-val">Valor <s>R$ 14,90</s> <b>GRÁTIS</b></div>
+        </div>
+      </article>
+      <article class="bonus-card">
+        <img src="img/bonus/atividades.webp" width="600" height="800" loading="lazy" alt="Capa do bônus: Caderno de Atividades">
+        <div>
+          <span class="bonus-n">Bônus 2</span>
+          <h3>Caderno de Atividades</h3>
+          <p>Caça-palavras dos orixás, labirintos, ligue os pontos, jogo dos 7 erros e “qual é a ferramenta de cada orixá?”. Imprime e faz junto.</p>
+          <div class="bonus-val">Valor <s>R$ 12,90</s> <b>GRÁTIS</b></div>
+        </div>
+      </article>
+      <article class="bonus-card">
+        <img src="img/bonus/certificado.webp" width="600" height="800" loading="lazy" alt="Capa do bônus: Certificado Pequeno do Axé">
+        <div>
+          <span class="bonus-n">Bônus 3</span>
+          <h3>Certificado Pequeno do Axé</h3>
+          <p>Pra entregar quando ele terminar os gibis, com o nome dele e o orixá de cabeça. Ele vai querer pendurar no quarto.</p>
+          <div class="bonus-val">Valor <s>R$ 9,90</s> <b>GRÁTIS</b></div>
+        </div>
+      </article>
+    </div>
+    <div class="bonus-total">Valor dos 3 bônus: <s>R$ 37,70</s> <b>GRÁTIS NO PLANO COMPLETO</b></div>
+    <a href="#oferta" class="btn ir-oferta">Quero os bônus <svg class="ico"><use href="#i-seta"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ OFERTA: 2 planos (27/11/2026). Básico = window.CHECKOUT; Completo = window.CHECKOUT_COMPLETO (em destaque) ============ -->
 <section class="oferta noite" id="oferta">
   <div class="wrap centro">
     <span class="rotulo">Preço de lançamento</span>
-    <h2>Tudo o que você <em>vai receber</em></h2>
-    <div class="caixa">
-      <span class="fita">Kit completo</span>
-      <div class="kit" role="img" aria-label="As capas dos gibis dos orixás e dos Erês">
-        <img src="img/capas/iemanja.webp" width="440" height="622" loading="lazy" alt="" style="left:0;top:12%;transform:rotate(-11deg)">
-        <img src="img/capas/ogum.webp" width="440" height="622" loading="lazy" alt="" style="left:17%;top:5%;transform:rotate(-5deg);z-index:1">
-        <img src="img/capas/oxum.webp" width="440" height="622" loading="lazy" alt="" style="left:35%;top:0;z-index:3">
-        <img src="img/capas/xango.webp" width="440" height="622" loading="lazy" alt="" style="left:53%;top:5%;transform:rotate(5deg);z-index:2">
-        <img src="img/capas/eres.webp" width="440" height="622" loading="lazy" alt="" style="left:70%;top:12%;transform:rotate(11deg);z-index:1">
-        <span class="selo13"><b>13</b>gibis</span>
+    <h2>Escolha o seu <em>plano</em></h2>
+    <div class="planos">
+      <div class="caixa plano-basico">
+        <h3>Plano Básico</h3>
+        <p class="intro">Os 12 gibis dos orixás</p>
+        <ul class="checks">
+          <li><span class="ck">✓</span><span><b>12 gibis:</b> Exu, Ogum, Oxóssi, Ossain, Obaluaê, Oxumaré, Nanã, Xangô, Iansã, Oxum, Iemanjá e Oxalá</span></li>
+          <li><span class="ck">✓</span><span>A história de cada orixá <b>em quadrinhos</b></span></li>
+          <li><span class="ck">✓</span><span><b>Páginas para colorir</b> e a saudação no fim de cada gibi</span></li>
+          <li><span class="ck">✓</span><span><b>PDF:</b> imprime quantas vezes quiser</span></li>
+          <li class="nao"><span class="ck">✕</span><span>Sem os 3 bônus</span></li>
+        </ul>
+        <div class="preco-box">
+          <p class="de">de <s>R$ <span data-preco-de-basico>47</span></s> por</p>
+          <div class="preco menor"><small>R$</small><span data-preco>19,90</span></div>
+          <a href="#checkout" class="btn full sec ir-checkout" data-plano="basico">Quero o Básico</a>
+        </div>
       </div>
-      <h3>Pequenos do Axé</h3>
-      <p class="intro">13 gibis com a história de cada orixá em quadrinhos e em linguagem de criança, com páginas para colorir e a saudação no fim de cada um.</p>
-      <ul class="checks">
-        <li><span class="ck">✓</span><span><b>13 gibis:</b> Exu, Ogum, Oxóssi, Ossain, Obaluaê, Oxumaré, Nanã, Xangô, Iansã, Oxum, Iemanjá, Oxalá e os Erês (Cosme e Damião)</span></li>
-        <li><span class="ck">✓</span><span>A história de cada orixá <b>em quadrinhos</b>, com balão curto e letra grande</span></li>
-        <li><span class="ck">✓</span><span><b>3 páginas para colorir</b> no fim de cada gibi: o orixá de corpo inteiro, a ferramenta dele e uma cena da história</span></li>
-        <li><span class="ck">✓</span><span>A <b>saudação</b> de cada orixá, pra criança aprender a saudar</span></li>
-        <li><span class="ck">✓</span><span>Para crianças de <b>3 a 10 anos</b></span></li>
-        <li><span class="ck">✓</span><span><b>PDF:</b> imprime quantas vezes quiser, pra todos os filhos e sobrinhos</span></li>
-      </ul>
-      <div class="preco-box">
-        <p class="de">de <s>R$ <span data-preco-de>67</span></s> por apenas</p>
-        <div class="preco"><small>R$</small><span data-preco>19,90</span></div>
-        <p class="unico">pagamento único · sem mensalidade</p>
-        <div class="entrega"><span>PDF</span><span>Imprime quantas vezes quiser</span><span>Recebe na hora no e-mail</span></div>
-        <p class="ferias">As férias estão chegando. Imprime hoje e troca a tela por história.</p>
-        <a href="#checkout" class="btn full ir-checkout">Quero os 13 gibis agora <svg class="ico"><use href="#i-seta"/></svg></a>
-        <div class="selos">
-          <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
-          <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
-          <span><svg class="ico"><use href="#i-raio"/></svg>Acesso imediato</span>
+
+      <div class="caixa plano-completo">
+        <span class="fita">⭐ Mais escolhido</span>
+        <div class="kit" role="img" aria-label="As capas dos gibis dos orixás e dos bônus">
+          <img src="img/capas/iemanja.webp" width="440" height="622" loading="lazy" alt="" style="left:0;top:12%;transform:rotate(-11deg)">
+          <img src="img/capas/ogum.webp" width="440" height="622" loading="lazy" alt="" style="left:17%;top:5%;transform:rotate(-5deg);z-index:1">
+          <img src="img/capas/oxum.webp" width="440" height="622" loading="lazy" alt="" style="left:35%;top:0;z-index:3">
+          <img src="img/bonus/atividades.webp" width="600" height="800" loading="lazy" alt="" style="left:53%;top:5%;transform:rotate(5deg);z-index:2">
+          <img src="img/bonus/eres.webp" width="440" height="622" loading="lazy" alt="" style="left:70%;top:12%;transform:rotate(11deg);z-index:1">
+          <span class="selo13"><b>+3</b>bônus</span>
+        </div>
+        <h3>Plano Completo</h3>
+        <p class="intro">Os 12 gibis + os 3 bônus</p>
+        <ul class="checks">
+          <li><span class="ck">✓</span><span><b>12 gibis:</b> Exu, Ogum, Oxóssi, Ossain, Obaluaê, Oxumaré, Nanã, Xangô, Iansã, Oxum, Iemanjá e Oxalá</span></li>
+          <li><span class="ck">✓</span><span>A história de cada orixá <b>em quadrinhos</b>, com balão curto e letra grande</span></li>
+          <li><span class="ck">✓</span><span><b>Páginas para colorir</b> no fim de cada gibi: o orixá de corpo inteiro, a ferramenta dele e uma cena da história</span></li>
+          <li><span class="ck">✓</span><span>A <b>saudação</b> de cada orixá, pra criança aprender a saudar</span></li>
+          <li><span class="ck">✓</span><span><b>PDF:</b> imprime quantas vezes quiser, pra todos os filhos e sobrinhos</span></li>
+          <li class="bon"><span class="ck">🎁</span><span><b>Bônus 1:</b> Gibi dos Erês (Cosme e Damião)</span></li>
+          <li class="bon"><span class="ck">🎁</span><span><b>Bônus 2:</b> Caderno de Atividades</span></li>
+          <li class="bon"><span class="ck">🎁</span><span><b>Bônus 3:</b> Certificado Pequeno do Axé</span></li>
+        </ul>
+        <div class="preco-box">
+          <p class="de">de <s>R$ <span data-preco-de>67</span></s> por apenas</p>
+          <div class="preco"><small>R$</small><span data-preco-completo>27,90</span></div>
+          <p class="unico">pagamento único · sem mensalidade</p>
+          <div class="entrega"><span>PDF</span><span>Imprime quantas vezes quiser</span><span>Recebe na hora no e-mail</span></div>
+          <p class="ferias">As férias estão chegando. Imprime hoje e troca a tela por história.</p>
+          <a href="#checkout" class="btn full ir-checkout" data-plano="completo">Quero o Completo <svg class="ico"><use href="#i-seta"/></svg></a>
+          <div class="selos">
+            <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
+            <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+            <span><svg class="ico"><use href="#i-raio"/></svg>Acesso imediato</span>
+          </div>
         </div>
       </div>
     </div>
@@ -676,7 +769,7 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
       </details>
       <details>
         <summary>Tem caboclo, preto-velho ou Exu Mirim?</summary>
-        <p>Por enquanto não. O kit tem os 12 orixás e os Erês, Cosme e Damião.</p>
+        <p>Por enquanto não. O kit tem os 12 orixás e, no Plano Completo, vem de bônus o gibi dos Erês, Cosme e Damião.</p>
       </details>
       <details>
         <summary>Tem coisa de graça no YouTube. Por que comprar?</summary>
@@ -685,6 +778,10 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
       <details>
         <summary>Posso dar de presente?</summary>
         <p>Pode. Imprime, grampeia e entrega pronto, ou manda o PDF pra mãe da criança imprimir.</p>
+      </details>
+      <details>
+        <summary>Qual a diferença entre o Básico e o Completo?</summary>
+        <p>O Básico tem os 12 gibis dos orixás. O Completo tem os 12 gibis e mais 3 bônus: o gibi dos Erês, o Caderno de Atividades e o Certificado Pequeno do Axé.</p>
       </details>
       <details>
         <summary>E se eu não gostar?</summary>
@@ -699,8 +796,8 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
   <div class="wrap estreito">
     <span class="rotulo">Axé pra quem é de axé</span>
     <h2>Na próxima gira, ele chega sabendo <em>a história do orixá dele</em></h2>
-    <p class="sub" style="margin-left:auto;margin-right:auto">13 gibis dos orixás e dos Erês, com páginas para colorir, por R$ <span data-preco>19,90</span>. Imprime hoje e lê junto antes de dormir.</p>
-    <a href="#oferta" class="btn ir-oferta">Quero os 13 gibis <svg class="ico"><use href="#i-seta"/></svg></a>
+    <p class="sub" style="margin-left:auto;margin-right:auto">12 gibis dos orixás com páginas para colorir, a partir de R$ <span data-preco>19,90</span>. Imprime hoje e lê junto antes de dormir.</p>
+    <a href="#oferta" class="btn ir-oferta">Quero os 12 gibis <svg class="ico"><use href="#i-seta"/></svg></a>
     <div class="selos">
       <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
       <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
