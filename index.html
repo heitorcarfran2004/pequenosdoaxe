@@ -51,11 +51,13 @@
     window.pixelId = window.UTMIFY_ID;
     var a = document.createElement('script'); a.async = true; a.defer = true;
     a.src = 'https://cdn.utmify.com.br/scripts/pixel/pixel.js'; document.head.appendChild(a);
-    var u = document.createElement('script'); u.async = true; u.defer = true;
-    u.src = 'https://cdn.utmify.com.br/scripts/utms/latest.js';
-    u.setAttribute('data-utmify-prevent-xcod-sck', ''); u.setAttribute('data-utmify-prevent-subids', '');
-    document.head.appendChild(u);
   }
+  // repasse das UTMs pro checkout (Wiapy -> UTMify): liga sempre, nao precisa de ID
+  var u = document.createElement('script'); u.async = true; u.defer = true;
+  u.src = 'https://cdn.utmify.com.br/scripts/utms/latest.js';
+  u.setAttribute('data-utmify-prevent-xcod-sck', ''); u.setAttribute('data-utmify-prevent-subids', '');
+  document.head.appendChild(u);
+
 </script>
 
 <title>Pequenos do Axé · 12 gibis dos orixás para ler e colorir</title>
