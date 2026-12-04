@@ -47,62 +47,86 @@
 </script>
 <title>Espera! Pequenos do Axé com desconto</title>
 <meta name="description" content="Condição só desta página: os 12 gibis dos orixás com desconto.">
-<meta name="theme-color" content="#E2552B">
+<meta name="theme-color" content="#141B3A">
 <meta name="robots" content="noindex">
-<link rel="preload" as="font" type="font/woff2" href="fonts/fredoka-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/nunito-latin.woff2" crossorigin>
 <style>
-@font-face{font-family:'Fredoka';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fredoka-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Identidade da index (v3, 24/11): noite azul-marinho com estrelas + creme + dourado, Fraunces + Nunito. Atualizada em 04/12. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/nunito-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/nunito-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  :root{--creme:#FFF5E6;--papel:#FFFDF8;--tinta:#3A2318;--suave:#6B5144;--laranja:#E2552B;--amarelo:#F4B728;--verde:#2E9E4F;--vermelho:#C8312B;
-    --tit:"Fredoka","Nunito",system-ui,sans-serif;--txt:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;--borda:3px solid var(--tinta);--sombra:5px 5px 0 var(--tinta)}
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--creme);color:var(--tinta);font-family:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  img{max-width:100%;display:block;height:auto}
-  .wrap{width:100%;max-width:600px;margin:0 auto;padding:0 16px}
-  .alerta{background:var(--tinta);color:#fff;text-align:center;padding:10px 16px;font-size:clamp(12.5px,3.3vw,14.5px);font-weight:800;position:sticky;top:0;z-index:10}
-  .alerta b{background:var(--amarelo);color:var(--tinta);border-radius:4px;padding:0 5px}
-  .topo{background:var(--laranja);color:#fff;text-align:center;padding:clamp(28px,6vw,44px) 16px 128px;border-bottom:var(--borda)}
-  .topo h1{font-family:var(--tit);font-weight:700;font-size:clamp(32px,8vw,48px);line-height:1.05}
-  .topo h1 span{display:block;color:var(--amarelo);font-size:.7em;margin-top:6px;text-shadow:2px 2px 0 var(--tinta)}
-  .topo p{color:#FFE9DE;font-size:clamp(15px,3.6vw,17px);max-width:480px;margin:12px auto 0;font-weight:700}
-  .card{background:#fff;border:4px solid var(--tinta);border-radius:24px;box-shadow:8px 8px 0 var(--tinta);margin-top:-104px;position:relative;padding:34px clamp(18px,5vw,30px) 26px;text-align:center}
-  .selo{position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--amarelo);color:var(--tinta);border:2.5px solid var(--tinta);font:700 13px/1 var(--tit);letter-spacing:1px;text-transform:uppercase;padding:8px 16px;border-radius:99px;white-space:nowrap}
-  .prod{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
-  .capa{flex:none;width:96px;height:auto;object-fit:cover;aspect-ratio:900/1272;background:var(--amarelo);border:3px solid var(--tinta);border-radius:4px 9px 9px 4px;box-shadow:4px 5px 0 var(--tinta);display:grid;place-content:center;text-align:center;font:700 19px/1 var(--tit);padding:6px;transform:rotate(-4deg)}
-  .capa small{display:block;font-size:9px;letter-spacing:1px;margin-bottom:6px}
-  .capa em{display:block;font:700 8px/1.2 ui-monospace,Consolas,monospace;font-style:normal;opacity:.6;margin-top:8px;word-break:break-all}
-  .card h2{font-family:var(--tit);font-weight:700;font-size:clamp(21px,5.2vw,26px);line-height:1.15;text-align:left}
-  .de{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .de s{color:var(--suave);font-size:17px;font-weight:700;text-decoration-color:var(--vermelho);text-decoration-thickness:2px}
-  .economize{background:#FFF0D1;color:var(--tinta);border:2px solid var(--tinta);font-size:12px;font-weight:900;letter-spacing:.5px;padding:4px 10px;border-radius:99px;text-transform:uppercase}
-  .preco{font:700 clamp(62px,15vw,80px)/1 var(--tit);color:var(--laranja);margin:10px 0 4px;letter-spacing:-2px}
-  .preco small{font-size:.34em;vertical-align:top;margin-right:4px;position:relative;top:.45em;letter-spacing:0;color:var(--tinta)}
-  .avista{font-size:14px;color:var(--suave);margin-bottom:20px;font-weight:700}
-  .inclui{list-style:none;display:grid;gap:10px;text-align:left}
-  .inclui li{display:flex;gap:10px;align-items:flex-start;font-size:clamp(14.5px,3.5vw,15.5px);line-height:1.45}
-  .ck{width:24px;height:24px;border-radius:7px;background:var(--verde);border:2px solid var(--tinta);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;margin-top:1px}
-  .btn{display:block;width:100%;margin-top:22px;background:var(--verde);color:#fff;border:var(--borda);font:700 clamp(17px,4.4vw,20px)/1.2 var(--tit);text-transform:uppercase;letter-spacing:.4px;padding:19px 16px;border-radius:16px;text-decoration:none;text-align:center;box-shadow:var(--sombra);animation:respira 2.4s ease-in-out infinite}
-  .btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--tinta)}
-  @keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
-  .selos{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--suave);font-weight:800}
-  .selos span{display:inline-flex;align-items:center;gap:6px}
-  .selos svg{width:15px;height:15px;color:var(--verde)}
-  .garantia{background:var(--papel);border:3px solid var(--tinta);border-radius:18px;padding:clamp(18px,4vw,24px);display:flex;gap:18px;align-items:center;margin:26px 0}
-  .escudo{width:74px;height:74px;border-radius:50%;background:var(--verde);border:3px solid var(--tinta);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
-  .escudo b{font:700 28px/1 var(--tit)}
-  .escudo span{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800}
-  .garantia h3{font:700 18px/1.2 var(--tit);margin-bottom:4px}
-  .garantia p{font-size:14.5px;color:var(--suave);line-height:1.55}
-  @media(max-width:520px){.garantia{flex-direction:column;text-align:center}}
-  .vitrine{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .vitrine::-webkit-scrollbar{display:none}
-  .vitrine figure{flex:0 0 clamp(130px,36vw,170px);margin:0}
-  .vitrine .pg{width:100%;object-fit:cover;aspect-ratio:440/622;border:3px solid var(--tinta);border-radius:6px 12px 12px 6px;background:var(--c);box-shadow:4px 4px 0 var(--tinta);display:grid;place-content:center;text-align:center;font:700 22px/1 var(--tit);color:var(--t,#fff)}
-  .legenda{text-align:center;font-size:13px;color:var(--suave);margin:10px auto 0;font-weight:700}
-  footer{text-align:center;padding:30px 16px 40px;font-size:12.5px;color:var(--suave);line-height:1.7}
-  footer b{color:var(--tinta)}
-  @media(prefers-reduced-motion:reduce){.btn{animation:none}}
+:root{
+  --noite:#141B3A;--creme:#FBF6EC;--areia:#F4EAD7;--tinta:#1B2140;--suave:#5A6180;--linha:#E8DCC4;
+  --ouro:#F7B731;--ouro2:#E09A0E;--ouro-claro:#FFE7A8;--terra:#B4532A;--verde:#3E9B4F;--vermelho:#E0473C;
+  --tit:"Fraunces",Georgia,"Times New Roman",serif;--txt:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --raio:26px;--sombra:0 18px 40px -18px rgba(20,27,58,.35),0 2px 6px rgba(20,27,58,.06);
+  --estrelas:radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 28% 62%,#fff 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 46% 12%,#FFE7A8 50%,transparent 52%),radial-gradient(1.1px 1.1px at 63% 44%,#fff 50%,transparent 52%),
+    radial-gradient(1.5px 1.5px at 81% 22%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 90% 70%,#FFE7A8 50%,transparent 52%),
+    radial-gradient(1.3px 1.3px at 7% 84%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 55% 88%,#fff 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 36% 36%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 73% 92%,#fff 50%,transparent 52%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--tinta);font:500 17px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+h1,h2,h3{font-family:var(--tit);font-weight:800;line-height:1.08;text-wrap:balance;letter-spacing:-.4px}
+.wrap{width:100%;max-width:600px;margin:0 auto;padding:0 16px}
+/* barra dourada (igual à da index) */
+.alerta{background:var(--ouro);color:var(--noite);text-align:center;padding:9px 16px;font:800 13px/1.2 var(--txt);text-transform:uppercase;letter-spacing:.16em;position:sticky;top:0;z-index:10}
+.alerta b{background:var(--noite);color:var(--ouro);border-radius:99px;padding:2px 9px;letter-spacing:.08em}
+/* topo: noite estrelada */
+.topo{background:var(--estrelas),radial-gradient(ellipse at 70% 20%,#2A3570 0%,var(--noite) 60%);color:#fff;text-align:center;padding:clamp(34px,7vw,52px) 16px 136px;position:relative;overflow:hidden}
+.topo::before{content:"";position:absolute;width:420px;height:420px;right:-140px;top:-60px;background:radial-gradient(circle,rgba(247,183,49,.25),transparent 65%);pointer-events:none}
+.rotulo{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 var(--txt);letter-spacing:3px;text-transform:uppercase;color:var(--ouro);margin-bottom:14px}
+.rotulo::before{content:"✦";font-size:13px;letter-spacing:0}
+.topo h1{font-size:clamp(38px,9vw,56px);color:#fff;position:relative}
+.topo h1 span{display:block;color:var(--ouro);font-size:.62em;margin-top:8px}
+.topo p{color:#C9CEE6;font-size:clamp(15.5px,3.8vw,18px);max-width:480px;margin:14px auto 0;font-weight:600;position:relative}
+/* caixa da oferta (igual à .caixa da index) */
+.card{background:var(--creme);border-radius:32px;box-shadow:0 30px 70px -20px rgba(20,27,58,.55);border:4px solid var(--ouro);margin-top:-104px;position:relative;padding:36px clamp(18px,5vw,30px) 26px;text-align:center}
+.selo{position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--vermelho);color:#fff;font:900 12.5px/1 var(--txt);letter-spacing:2px;text-transform:uppercase;padding:10px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(224,71,60,.8)}
+.prod{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px}
+.capa{flex:none;width:100px;height:auto;aspect-ratio:900/1272;object-fit:cover;border-radius:6px 10px 10px 6px;box-shadow:0 14px 26px -12px rgba(20,27,58,.6);outline:4px solid #fff;transform:rotate(-4deg)}
+.card h2{font-size:clamp(22px,5.4vw,27px);line-height:1.15;text-align:left}
+.card h2 em{font-style:normal;color:var(--terra)}
+.de{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1.5px dashed var(--linha)}
+.de s{color:var(--suave);font-size:17px;font-weight:700;text-decoration-color:var(--vermelho);text-decoration-thickness:2px}
+.economize{background:var(--ouro-claro);color:var(--tinta);font-size:12px;font-weight:900;letter-spacing:.6px;padding:5px 12px;border-radius:99px;text-transform:uppercase}
+.preco{font:800 clamp(64px,17vw,86px)/1 var(--tit);color:var(--tinta);margin:10px 0 4px;letter-spacing:-2px}
+.preco small{font-size:.36em;vertical-align:top;margin-right:4px;position:relative;top:.5em;letter-spacing:0}
+.avista{font-size:12px;color:var(--suave);margin-bottom:22px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.inclui{list-style:none;display:grid;gap:11px;text-align:left}
+.inclui li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:clamp(15px,3.6vw,15.5px);line-height:1.45;font-weight:600}
+.ck{width:26px;height:26px;border-radius:50%;background:var(--ouro-claro);color:var(--ouro2);display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:-1px}
+/* botão dourado em pílula (o da index) */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;background:var(--ouro);color:var(--tinta);border:0;border-radius:99px;
+  font:900 clamp(17px,4.4vw,19px)/1.15 var(--txt);letter-spacing:.3px;padding:19px 22px;text-decoration:none;text-align:center;cursor:pointer;
+  box-shadow:0 10px 26px -8px rgba(247,183,49,.75),inset 0 -4px 0 var(--ouro2);animation:pulsa 2.6s ease-in-out infinite}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn:active{transform:translateY(2px);box-shadow:0 4px 12px -6px rgba(247,183,49,.75),inset 0 -2px 0 var(--ouro2);animation:none}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.selos{display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--suave);font-weight:700}
+.selos span{display:inline-flex;align-items:center;gap:6px}
+.selos svg{width:16px;height:16px;color:var(--verde)}
+/* garantia (a .g-box da index) */
+.garantia{background:#fff;border-radius:var(--raio);padding:24px 22px;display:flex;gap:20px;align-items:center;margin:30px 0;box-shadow:var(--sombra)}
+.escudo{width:92px;height:92px;border-radius:50%;background:var(--noite);color:#fff;flex:none;display:grid;place-content:center;text-align:center;box-shadow:0 0 0 6px var(--ouro-claro)}
+.escudo b{display:block;font:800 38px/1 var(--tit);color:var(--ouro)}
+.escudo span{display:block;margin-top:4px;font:900 10.5px/1 var(--txt);letter-spacing:2.2px;text-transform:uppercase}
+.garantia h3{font-size:22px;margin-bottom:6px}
+.garantia p{font-size:15px;color:var(--suave);line-height:1.55}
+@media(max-width:520px){.garantia{flex-direction:column;text-align:center}}
+.vitrine{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vitrine::-webkit-scrollbar{display:none}
+.vitrine figure{flex:0 0 clamp(130px,36vw,170px);margin:0}
+.vitrine .pg{width:100%;object-fit:cover;aspect-ratio:440/622;border-radius:6px 12px 12px 6px;box-shadow:0 14px 26px -12px rgba(20,27,58,.55)}
+.legenda{text-align:center;font-size:14px;color:var(--suave);margin:8px auto 0;font-weight:700}
+footer{text-align:center;padding:30px 16px 40px;font-size:13px;color:#8F96B8;line-height:1.7;background:#0E1330;margin-top:44px}
+footer b{font:800 15px/1.4 var(--tit);color:#fff}
+@media(prefers-reduced-motion:reduce){.btn{animation:none}}
 </style>
 </head>
 <body>
@@ -110,6 +134,7 @@
 <div class="alerta">Condição única: <b>só nesta página</b></div>
 
 <header class="topo">
+  <span class="rotulo">Antes de você ir</span>
   <h1>Espera! <span>Não vai embora ainda</span></h1>
   <p>Antes de sair, liberamos os 12 gibis por menos. Esse valor não aparece em nenhum outro lugar do site.</p>
 </header>
@@ -120,7 +145,7 @@
     <div class="prod">
       <!-- capa real do kit (24/11) -->
       <img class="capa" src="img/capas/geral-g.webp" width="900" height="1272" alt="Capa do kit Pequenos do Axé">
-      <h2>Pequenos do Axé: os 12 gibis <span style="white-space:nowrap">dos orixás</span></h2>
+      <h2>Pequenos do Axé: os 12 gibis <em style="white-space:nowrap">dos orixás</em></h2>
     </div>
     <div class="de">
       <s>R$ <span data-cheio>17,90</span></s>
@@ -135,7 +160,7 @@
       <li><span class="ck">✓</span><span>Para crianças de 3 a 10 anos</span></li>
       <li><span class="ck">✓</span><span>PDF: imprime quantas vezes quiser</span></li>
     </ul>
-    <a class="btn ir-checkout" href="#checkout">QUERO OS GIBIS POR R$ <span data-saida>9,90</span></a>
+    <a class="btn ir-checkout" href="#checkout">Quero os gibis por R$ <span data-saida>9,90</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="selos">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra segura</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3Z"/></svg>7 dias de garantia</span>
