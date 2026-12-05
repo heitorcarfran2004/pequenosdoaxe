@@ -307,21 +307,13 @@ h2+.sub{margin-top:16px}
 .nivel h3{font-size:22px}
 .nivel p{margin-top:6px;color:var(--suave);font-size:16px;line-height:1.55}
 
-/* ===== depoimentos (escondidos até ter print real) ===== */
-.deps{background:var(--creme)}
-.dep-palco{position:relative;max-width:420px;margin:26px auto 0;height:clamp(420px,110vw,620px)}
-.dep-trilho{position:relative;height:100%}
-.dep-slide{position:absolute;inset:0;margin:auto;width:78%;height:fit-content;transition:transform .45s,opacity .45s;opacity:0;pointer-events:none}
-.dep-slide img{border-radius:18px;box-shadow:var(--sombra)}
-.dep-slide.centro{opacity:1;transform:none;z-index:3;pointer-events:auto}
-.dep-slide.esq{opacity:.45;transform:translateX(-34%) scale(.84) rotate(-4deg);z-index:2}
-.dep-slide.dir{opacity:.45;transform:translateX(34%) scale(.84) rotate(4deg);z-index:2}
-.dep-exemplo{aspect-ratio:9/16;display:grid;place-items:center;text-align:center;border:2px dashed var(--linha);border-radius:18px;background:#fff;font-weight:800;color:var(--suave)}
-.dep-seta{position:absolute;top:50%;z-index:5;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sombra);font:800 26px/1 var(--tit);cursor:pointer}
-.dep-seta.ant{left:-4px}.dep-seta.prox{right:-4px}
-.dep-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
-.dep-dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--linha);cursor:pointer}
-.dep-dots button[aria-current="true"]{background:var(--ouro2)}
+/* ===== depoimentos: esteira contínua para a esquerda (04/12) ===== */
+.deps{background:var(--creme);padding-bottom:64px}
+.dep-esteira{display:flex;gap:18px;overflow-x:auto;margin-top:32px;padding:10px 16px 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.dep-esteira::-webkit-scrollbar{display:none}
+.dep-esteira figure{flex:0 0 clamp(220px,62vw,280px);margin:0}
+.dep-esteira img{width:100%;aspect-ratio:560/995;object-fit:cover;border-radius:22px;box-shadow:var(--sombra);border:4px solid #fff;pointer-events:none;user-select:none}
+.dep-nota{margin-top:6px;font-size:14px;font-weight:700;color:var(--suave)}
 
 /* ===== OFERTA (noite + cartão claro, como o deles) ===== */
 .oferta{padding:84px 0 96px}
@@ -606,25 +598,6 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
   </div>
 </section>
 
-<!-- ============ DEPOIMENTOS ============
-     TROCAR: depoimentos. NÃO inventar. A seção fica ESCONDIDA enquanto #deps-trilho não tiver <figure class="dep-slide"> com print real.
-     Para preencher: img/depoimentos/dep-01.webp ... e um bloco por print:
-       <figure class="dep-slide"><img src="img/depoimentos/dep-01.webp" width="560" height="996" loading="lazy" alt="..."></figure>
-     Para ver a estrutura antes dos prints: abrir com ?previa=1 -->
-<section class="deps" id="depoimentos" hidden>
-  <div class="wrap centro">
-    <span class="rotulo">Quem já imprimiu</span>
-    <h2>Olha o que as mães de axé estão dizendo</h2>
-  </div>
-  <div class="dep-palco" id="deps">
-    <button class="dep-seta ant" type="button" aria-label="Depoimento anterior">‹</button>
-    <div class="dep-trilho" id="deps-trilho">
-    </div>
-    <button class="dep-seta prox" type="button" aria-label="Próximo depoimento">›</button>
-  </div>
-  <div class="dep-dots" id="deps-dots"></div>
-</section>
-
 <!-- ============ BÔNUS (27/11/2026): só no Plano Completo ============ -->
 <section class="bonus-sec" id="bonus">
   <div class="wrap centro">
@@ -663,6 +636,30 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
     <div class="bonus-total">Valor dos 3 bônus: <s>R$ 37,70</s> <b>GRÁTIS NO PLANO COMPLETO</b></div>
     <a href="#oferta" class="btn ir-oferta">Quero os bônus <svg class="ico"><use href="#i-seta"/></svg></a>
   </div>
+</section>
+
+<!-- ============ DEPOIMENTOS (04/12): prints de WhatsApp enviados pelo Heitor; esteira contínua para a esquerda.
+     Para trocar: img/depoimentos/dep-0N.webp (560 px de largura). A 2ª metade repete a 1ª para o laço não ter emenda. -->
+<section class="deps" id="depoimentos">
+  <div class="wrap centro">
+    <span class="rotulo">Quem já imprimiu</span>
+    <h2>Olha o que as mães de axé <em>estão dizendo</em></h2>
+  </div>
+  <div class="dep-esteira" id="deps-esteira">
+      <figure><img src="img/depoimentos/dep-01.webp" width="560" height="995" loading="lazy" alt="Mãe agradecendo: filho amou o gibi do Exu"></figure>
+      <figure><img src="img/depoimentos/dep-02.webp" width="560" height="995" loading="lazy" alt="Mãe mostrando a Iemanjá que a filha pintou"></figure>
+      <figure><img src="img/depoimentos/dep-03.webp" width="560" height="995" loading="lazy" alt="Mãe contando que o filho leu a história de Oxum"></figure>
+      <figure><img src="img/depoimentos/dep-04.webp" width="560" height="995" loading="lazy" alt="Mãe mostrando o filho lendo o gibi do Exu"></figure>
+      <figure><img src="img/depoimentos/dep-05.webp" width="560" height="995" loading="lazy" alt="Mãe mostrando o Ogum que o filho de 8 anos pintou"></figure>
+      <figure><img src="img/depoimentos/dep-06.webp" width="560" height="995" loading="lazy" alt="Mãe mostrando os filhos lendo os gibis de Oxum e Exu"></figure>
+      <figure aria-hidden="true"><img src="img/depoimentos/dep-01.webp" width="560" height="995" loading="lazy" alt=""></figure>
+      <figure aria-hidden="true"><img src="img/depoimentos/dep-02.webp" width="560" height="995" loading="lazy" alt=""></figure>
+      <figure aria-hidden="true"><img src="img/depoimentos/dep-03.webp" width="560" height="995" loading="lazy" alt=""></figure>
+      <figure aria-hidden="true"><img src="img/depoimentos/dep-04.webp" width="560" height="995" loading="lazy" alt=""></figure>
+      <figure aria-hidden="true"><img src="img/depoimentos/dep-05.webp" width="560" height="995" loading="lazy" alt=""></figure>
+      <figure aria-hidden="true"><img src="img/depoimentos/dep-06.webp" width="560" height="995" loading="lazy" alt=""></figure>
+  </div>
+  <p class="dep-nota centro">Arraste para o lado para ver mais</p>
 </section>
 
 <!-- ============ OFERTA: 2 planos (27/11/2026). Básico = window.CHECKOUT; Completo = window.CHECKOUT_COMPLETO (em destaque) ============ -->
@@ -844,31 +841,28 @@ main>section:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:aut
     ligar();
   })();
 
-  // depoimentos em leque (igual ao do Caminho de Mesa). Sem print real, a seção fica escondida.
+  // depoimentos: esteira que anda sozinha para a esquerda; pausa enquanto a pessoa arrasta; só roda quando está na tela
   (function () {
-    var secao = document.getElementById('depoimentos'), palco = document.getElementById('deps');
-    var trilho = document.getElementById('deps-trilho'), dots = document.getElementById('deps-dots');
-    if (!secao || !palco) return;
-    if (/[?&]previa=1/.test(location.search) && !trilho.querySelector('.dep-slide')) {
-      for (var k = 1; k <= 3; k++) { var f = document.createElement('figure'); f.className = 'dep-slide'; f.innerHTML = '<div class="dep-exemplo">[depoimento real aqui]<br>print ' + k + '</div>'; trilho.appendChild(f); }
+    var trilho = document.getElementById('deps-esteira');
+    if (!trilho || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var arrastando = false, acc = 0, visivel = !('IntersectionObserver' in window), rodando = false, solta = 0;
+    function meio() { return trilho.scrollWidth / 2; }
+    function quadro() {
+      if (!visivel) { rodando = false; return; }
+      if (!arrastando && Date.now() > solta) { acc += 0.6; if (acc >= 1) { var p = Math.floor(acc); acc -= p; trilho.scrollLeft += p; } }
+      if (trilho.scrollLeft >= meio()) trilho.scrollLeft -= meio();
+      requestAnimationFrame(quadro);
     }
-    var slides = [].slice.call(trilho.querySelectorAll('.dep-slide')), total = slides.length;
-    if (!total) return;
-    secao.hidden = false;
-    var atual = 0, timer = null;
-    var bolinhas = slides.map(function (_, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ver depoimento ' + (i + 1));
-      b.addEventListener('click', function () { mostrar(i); reiniciar(); }); dots.appendChild(b); return b;
-    });
-    function mostrar(n) {
-      atual = (n + total) % total;
-      slides.forEach(function (s, i) { var d = (i - atual + total) % total; s.className = 'dep-slide' + (d === 0 ? ' centro' : d === 1 ? ' dir' : d === total - 1 ? ' esq' : ''); });
-      bolinhas.forEach(function (b, i) { b.setAttribute('aria-current', i === atual ? 'true' : 'false'); });
-    }
-    function reiniciar() { clearInterval(timer); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { mostrar(atual + 1); }, 4200); }
-    palco.querySelector('.dep-seta.ant').addEventListener('click', function () { mostrar(atual - 1); reiniciar(); });
-    palco.querySelector('.dep-seta.prox').addEventListener('click', function () { mostrar(atual + 1); reiniciar(); });
-    mostrar(0); reiniciar();
+    ['pointerdown', 'touchstart'].forEach(function (ev) { trilho.addEventListener(ev, function () { arrastando = true; }, { passive: true }); });
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'mouseleave'].forEach(function (ev) { trilho.addEventListener(ev, function () { if (arrastando) solta = Date.now() + 1500; arrastando = false; }, { passive: true }); });
+    // arrastar com o mouse no computador
+    var x0 = 0, s0 = 0, mouse = false;
+    trilho.addEventListener('mousedown', function (e) { mouse = true; x0 = e.pageX; s0 = trilho.scrollLeft; });
+    window.addEventListener('mousemove', function (e) { if (mouse) trilho.scrollLeft = s0 - (e.pageX - x0); });
+    window.addEventListener('mouseup', function () { mouse = false; });
+    function ligar() { if (visivel && !rodando) { rodando = true; requestAnimationFrame(quadro); } }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; ligar(); }).observe(trilho);
+    ligar();
   })();
 </script>
 </body>
